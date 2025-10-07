@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reliable Luxury Pens</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+    /* Reset & base */
+    * { margin:0; padding:0; box-sizing:border-box; font-family: 'Roboto', sans-serif; scroll-behavior: smooth; }
+    body { color: #fff; background-color: #111; }
+    a { text-decoration: none; color: inherit; }
+
+    /* Header */
+    header { display:flex; justify-content:space-between; align-items:center; padding:20px 50px; background-color: #000; position: sticky; top:0; z-index:1000; }
+    header h1 { font-family: 'Playfair Display', serif; font-size:28px; color: gold; }
+    nav a { margin-left: 30px; font-weight:500; color:#fff; transition:0.3s; }
+    nav a:hover { color: gold; }
+
+    /* Hero Section */
+    .hero {
+        height: 90vh;
+        background: url('https://images.unsplash.com/photo-1601924575961-07c75e59e1b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80') center/cover no-repeat;
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        text-align:center;
+        padding:0 20px;
+        opacity:0;
+        transform: translateY(50px);
+        transition: 1s ease;
+    }
+    .hero.visible { opacity:1; transform: translateY(0); }
+    .hero h2 { font-family: 'Playfair Display', serif; font-size:50px; margin-bottom:20px; color: gold; text-shadow: 2px 2px 5px #000; }
+    .hero p { font-size:20px; max-width:700px; margin-bottom:30px; text-shadow: 1px 1px 3px #000; }
+    .hero button { padding:15px 30px; font-size:18px; background: gold; color:#000; border:none; border-radius:5px; cursor:pointer; transition:0.3s; }
+    .hero button:hover { background:#e6b800; transform: scale(1.05); }
+
+    /* Featured Pens */
+    .featured { padding:80px 50px; background-color:#111; text-align:center; opacity:0; transform: translateY(50px); transition:1s ease; }
+    .featured.visible { opacity:1; transform: translateY(0); }
+    .featured h2 { font-family: 'Playfair Display', serif; font-size:36px; color: gold; margin-bottom:50px; }
+    .cards { display:flex; flex-wrap:wrap; justify-content:center; gap:40px; }
+    .card { background:#1a1a1a; border-radius:10px; overflow:hidden; width:250px; transition:0.3s; box-shadow:0 5px 15px rgba(0,0,0,0.5); transform: translateY(0); opacity:1; }
+    .card:hover { transform: translateY(-10px) scale(1.05); box-shadow:0 10px 20px rgba(0,0,0,0.7); }
+    .card img { width:100%; height:200px; object-fit:cover; transition:0.3s; }
+    .card img:hover { transform: scale(1.05); }
+    .card .info { padding:20px; text-align:center; }
+    .card .info h3 { font-family: 'Playfair Display', serif; color: gold; margin-bottom:10px; }
+    .card .info p { font-size:16px; margin-bottom:15px; color:#ccc; }
+    .card .info button { padding:10px 20px; font-size:16px; background: gold; color:#000; border:none; border-radius:5px; cursor:pointer; transition:0.3s; }
+    .card .info button:hover { background:#e6b800; transform: scale(1.05); }
+
+    /* About Section */
+    .about { padding:80px 50px; background-color:#0d0d0d; text-align:center; opacity:0; transform: translateY(50px); transition:1s ease; }
+    .about.visible { opacity:1; transform: translateY(0); }
+    .about h2 { font-family: 'Playfair Display', serif; font-size:36px; color: gold; margin-bottom:30px; }
+    .about p { font-size:18px; max-width:800px; margin:0 auto; color:#ccc; line-height:1.8; }
+
+    /* Contact Section */
+    .contact { padding:80px 50px; background-color:#111; text-align:center; opacity:0; transform: translateY(50px); transition:1s ease; }
+    .contact.visible { opacity:1; transform: translateY(0); }
+    .contact h2 { font-family: 'Playfair Display', serif; font-size:36px; color: gold; margin-bottom:30px; }
+    .contact p { font-size:18px; color:#ccc; margin-bottom:10px; }
+
+    /* Footer */
+    footer { padding:30px 50px; text-align:center; background:#000; color:#ccc; font-size:16px; }
+    footer span { color: gold; font-weight:bold; }
+
+    /* Back to Top Button */
+    #topBtn {
+        display:none;
+        position: fixed;
+        bottom: 40px;
+        right: 40px;
+        z-index: 100;
+        font-size:18px;
+        border:none;
+        outline:none;
+        background: gold;
+        color: #000;
+        cursor:pointer;
+        padding:15px 20px;
+        border-radius: 50px;
+        transition:0.3s;
+    }
+    #topBtn:hover { background:#e6b800; transform: scale(1.1); }
+
+    /* Responsive */
+    @media(max-width:900px){ .cards { flex-direction:column; align-items:center; } header { flex-direction:column; } nav { margin-top:10px; } }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Reliable Luxury Pens</h1>
+    <nav>
+        <a href="#featured">Featured</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Write with Elegance</h2>
+    <p>Discover our luxury pens crafted for perfection, blending style, sophistication, and unmatched quality.</p>
+    <button>Explore Pens</button>
+</section>
+
+<section class="featured" id="featured">
+    <h2>Featured Pens</h2>
+    <div class="cards">
+        <div class="card">
+            <img src="https://cdn.pixabay.com/photo/2017/06/16/11/40/fountain-pen-2417672_1280.jpg" alt="Luxury Pen 1">
+            <div class="info">
+                <h3>Golden Elegance</h3>
+                <p>Premium black & gold fountain pen for a refined writing experience.</p>
+                <button>Buy Now</button>
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://cdn.pixabay.com/photo/2016/11/29/05/08/pen-1869798_1280.jpg" alt="Luxury Pen 2">
+            <div class="info">
+                <h3>Classic Black</h3>
+                <p>Sleek matte black rollerball pen with exquisite design details.</p>
+                <button>Buy Now</button>
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://cdn.pixabay.com/photo/2015/09/16/16/19/fountain-pen-938021_1280.jpg" alt="Luxury Pen 3">
+            <div class="info">
+                <h3>Royal Gold</h3>
+                <p>Luxurious gold-plated pen perfect for signing important documents.</p>
+                <button>Buy Now</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="about" id="about">
+    <h2>About Us</h2>
+    <p>Reliable Luxury Pens are crafted with precision, elegance, and passion. Every pen combines timeless design with superior materials to provide an unparalleled writing experience for enthusiasts and professionals alike.</p>
+</section>
+
+<section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <p>Phone: <span>8707700628</span></p>
+    <p>Email: <span>info@reliableluxurypens.com</span></p>
+</section>
+
+<footer>
+    Founder: <span>Mohammad Saqlain</span>
+</footer>
+
+<button id="topBtn" title="Go to top">↑ Top</button>
+
+<script>
+const sections = document.querySelectorAll('section');
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting){ entry.target.classList.add('visible'); }
+    });
+}, { threshold: 0.2 });
+sections.forEach(section => observer.observe(section));
+
+const topBtn = document.getElementById("topBtn");
+window.onscroll = function() {
+    if(document.body.scrollTop > 300 || document.documentElement.scrollTop > 300){
+        topBtn.style.display = "block";
+    } else { topBtn.style.display = "none"; }
+};
+topBtn.addEventListener('click', () => { window.scrollTo({top:0, behavior:'smooth'}); });
+</script>
+
+</body>
+</html>
